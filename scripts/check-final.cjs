@@ -35,7 +35,7 @@ const { chromium } = require('playwright');
         assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), campaign === 'general' ? 0 : 1);
         assert.equal(result.canonical, `https://tryfasting.github.io/${campaign}/`);
         assert.equal(await page.locator('h1').textContent(), '유선종.');
-        assert.equal(await page.locator('a[href="https://github.com/tryfasting/yds-dmdp-smart-router"]').count(), 1);
+        assert.equal(await page.locator('a[href="https://github.com/tryfasting/llm-smart-router"]').count(), 1);
         assert.equal(await page.locator('a[href="mailto:2015111004@yonsei.ac.kr"]').count(), 2);
         // Every campaign shares the same header link to the blog.
         assert.equal(await page.locator('header nav a[href="/blog/"]').count(), 1);
@@ -44,8 +44,8 @@ const { chromium } = require('playwright');
         // textContent includes collapsed details; keep those claims under the same checks.
         const text = (await page.locator('main').textContent()).replace(/\s+/g, ' ').trim();
         assert(!/\[이름\]|\[기관명\]|36\.6%|98\.4%/.test(text));
-        // Claims not backed by apply/docs/FACTS.md or the practice EVIDENCE cards.
-        assert(!/FastAPI|F1 0\.78(?!8)|사전학습|LLM을 개발|이벤트 기반|파인튜닝|LoRA|분류기|모든 요청|모든 문장을|라우터 경유|서비스 교정 기록/.test(text), 'unsupported claim in page text');
+        // NDA-excluded facts and unsupported claims must not appear in page text.
+        assert(!/yds-dmdp-smart-router|Sentencify|munch_data|0\.788|99\.65%|6,648|1,000건|임계값 0\.25|72%|4\.280|4\.365|F1 0\.78|사전학습|LLM을 개발|이벤트 기반|파인튜닝|LoRA|분류기|모든 요청|모든 문장을|라우터 경유|서비스 교정 기록/.test(text), 'NDA-excluded or unsupported claim in page text');
         assert.equal(await page.locator('#self-study .study').count(), 2);
         assert.equal(await page.locator('#learning .learning-card').count(), 3);
         assert.equal(await page.locator('#learning details').count(), 3);
